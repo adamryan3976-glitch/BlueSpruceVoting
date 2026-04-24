@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Spruce Ballot Tally</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f0f9ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .ballot-container {
+            background: linear-gradient(135deg, #22d3ee 0%, #1e40af 100%);
+            border-radius: 40px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+        .book-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            user-select: none;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+        .book-card:active {
+            transform: scale(0.95);
+        }
+        .vote-bubble {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 4px solid black;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #1e40af;
+        }
+        .header-text {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #000;
+            text-shadow: 2px 2px 0px #ef4444, 4px 4px 0px #06b6d4;
+        }
+        .divider {
+            border-left: 4px dashed rgba(0,0,0,0.3);
+        }
+        @media (max-width: 768px) {
+            .header-text { font-size: 2rem; }
+            .divider { border-left: none; border-top: 4px dashed rgba(0,0,0,0.3); padding-top: 2rem; margin-top: 2rem; }
+            .vote-bubble { width: 60px; height: 60px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10 flex flex-col items-center">
+
+    <div class="max-w-5xl w-full ballot-container p-8 md:p-16 mb-10">
+        <h1 class="header-text text-center mb-12">Blue Spruce Ballot</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative">
+            <!-- Left Column -->
+            <div class="flex flex-col gap-10" id="left-column">
+                <!-- Book Row Template will be injected here -->
+            </div>
+
+            <!-- Right Column -->
+            <div class="divider pl-0 md:pl-12 flex flex-col gap-10" id="right-column">
+                <!-- Book Row Template will be injected here -->
+            </div>
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-white/20 flex flex-col items-center text-white">
+            <h2 class="text-2xl font-bold mb-4">Session Summary</h2>
+            <div class="flex gap-8 text-center">
+                <div>
+                    <p class="text-sm opacity-80">Total Votes Cast</p>
+                    <p id="grand-total" class="text-4xl font-black">0</p>
+                </div>
+                <button onclick="resetVotes()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition self-center">
+                    Reset All
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const books = [
+            { id: 1, title: "Bannock in a Hammock", side: 'left' },
+            { id: 2, title: "The Most Magnificent Team", side: 'right' },
+            { id: 3, title: "The Great Dinosaur Sleepover", side: 'left' },
+            { id: 4, title: "It's Okay, Just Ask", side: 'right' },
+            { id: 5, title: "The Friendship Blanket", side: 'left' },
+            { id: 6, title: "Patty Dreams", side: 'right' },
+            { id: 7, title: "Fox and the Mystery Letter", side: 'left' },
+            { id: 8, title: "The Beat of the Dragon Boat", side: 'right' },
+            { id: 9, title: "The Girl Who Loved Poutine", side: 'left' },
+            { id: 10, title: "The Weedflower", side: 'right' }
+        ];
+
+        let votes = {};
+        
+        // Initialize state
+        books.forEach(book => {
+            votes[book.id] = 0;
+        });
+
+        function updateDisplay() {
+            let total = 0;
+            books.forEach(book => {
+                const countEl = document.getElementById(`count-${book.id}`);
+                if (countEl) countEl.innerText = votes[book.id];
+                total += votes[book.id];
+            });
+            document.getElementById('grand-total').innerText = total;
+        }
+
+        function addVote(id) {
+            votes[id]++;
+            updateDisplay();
+        }
+
+        function resetVotes() {
+            if(confirm("Are you sure you want to clear all current tallies?")) {
+                Object.keys(votes).forEach(key => votes[key] = 0);
+                updateDisplay();
+            }
+        }
+
+        function createBookRows() {
+            const leftCol = document.getElementById('left-column');
+            const rightCol = document.getElementById('right-column');
+
+            books.forEach(book => {
+                const row = document.createElement('div');
+                row.className = `flex items-center gap-6 ${book.side === 'left' ? 'flex-row' : 'flex-row-reverse md:flex-row'}`;
+                
+                // Note: Using placeholders since external images are not available
+                // In a real scenario, you'd put the book cover image path in the src
+                const html = `
+                    <div class="vote-bubble" id="count-${book.id}">0</div>
+                    <div class="book-card flex-1 bg-white/10 p-2 rounded-xl border border-white/20" onclick="addVote(${book.id})">
+                        <div class="bg-gray-200 aspect-[3/4] rounded-lg flex items-center justify-center text-center p-4 text-xs font-bold text-gray-600 shadow-inner">
+                            ${book.title.toUpperCase()}
+                        </div>
+                    </div>
+                `;
+                
+                row.innerHTML = html;
+                if (book.side === 'left') {
+                    leftCol.appendChild(row);
+                } else {
+                    rightCol.appendChild(row);
+                }
+            });
+        }
+
+        window.onload = () => {
+            createBookRows();
+            updateDisplay();
+        };
+    </script>
+</body>
+</html>
