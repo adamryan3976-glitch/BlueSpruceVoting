@@ -11,9 +11,10 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         .ballot-container {
-            background: linear-gradient(135deg, #22d3ee 0%, #1e40af 100%);
-            border-radius: 40px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(180deg, #22d3ee 0%, #1e40af 100%);
+            border-radius: 60px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 8px solid white;
         }
         .book-image-container {
             transition: transform 0.1s, box-shadow 0.2s;
@@ -21,102 +22,116 @@
             user-select: none;
             position: relative;
             overflow: hidden;
-            border-radius: 0.5rem;
+            border-radius: 12px;
             background: white;
-            padding: 4px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .book-image-container:hover {
-            transform: scale(1.02);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
-        }
-        .book-image-container:active {
-            transform: scale(0.97);
-        }
-        .vote-bubble {
-            width: 70px;
-            height: 70px;
-            background: white;
-            border: 4px solid black;
-            border-radius: 20px;
+            padding: 6px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            font-size: 1.75rem;
-            color: #000;
-            box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+        }
+        .book-image-container:hover {
+            transform: scale(1.04);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+        .book-image-container:active {
+            transform: scale(0.96);
+        }
+        .book-img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+        }
+        .vote-bubble {
+            width: 85px;
+            height: 75px;
+            background: white;
+            border: 5px solid black;
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 2.2rem;
+            color: #1e3a8a;
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
         }
         .header-text {
-            font-size: 4rem;
+            font-size: 5rem;
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             color: #000;
-            text-shadow: 2px 2px 0px #ef4444, 4px 4px 0px #06b6d4;
+            text-shadow: 3px 3px 0px #ef4444, 6px 6px 0px #06b6d4;
+            line-height: 1;
         }
         .divider {
-            border-left: 4px dashed rgba(0,0,0,0.4);
+            border-left: 6px dashed rgba(0,0,0,0.5);
         }
         .minus-btn {
             background: #ef4444;
             color: white;
-            width: 32px;
-            height: 32px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.5rem;
             font-weight: bold;
             cursor: pointer;
-            border: 2px solid white;
+            border: 3px solid white;
             transition: all 0.2s;
-            z-index: 10;
+            margin-top: -10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
         .minus-btn:hover {
             background: #b91c1c;
-            transform: scale(1.1);
+            transform: scale(1.15);
         }
         @media (max-width: 768px) {
-            .header-text { font-size: 2.5rem; }
-            .divider { border-left: none; border-top: 4px dashed rgba(0,0,0,0.3); padding-top: 2rem; margin-top: 2rem; }
-            .vote-bubble { width: 60px; height: 60px; font-size: 1.4rem; }
+            .header-text { font-size: 2.8rem; }
+            .divider { border-left: none; border-top: 6px dashed rgba(0,0,0,0.4); padding-top: 2rem; margin-top: 2rem; }
+            .vote-bubble { width: 70px; height: 60px; font-size: 1.8rem; border-width: 4px; }
+            .ballot-container { border-radius: 30px; border-width: 4px; }
         }
     </style>
 </head>
-<body class="p-4 md:p-10 flex flex-col items-center">
+<body class="p-4 md:p-12 flex flex-col items-center min-h-screen">
 
-    <div class="max-w-5xl w-full ballot-container p-6 md:p-12 mb-10">
-        <h1 class="header-text text-center mb-10">Blue Spruce Ballot</h1>
+    <div class="max-w-6xl w-full ballot-container p-8 md:p-16 mb-12">
+        <h1 class="header-text text-center mb-16 italic">Blue Spruce Ballot</h1>
         
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 relative">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-12 relative">
             <!-- Left Column -->
-            <div class="flex flex-col gap-8" id="left-column"></div>
+            <div class="flex flex-col gap-12" id="left-column"></div>
 
             <!-- Right Column -->
-            <div class="divider pl-0 md:pl-12 flex flex-col gap-8" id="right-column"></div>
+            <div class="divider pl-0 md:pl-20 flex flex-col gap-12" id="right-column"></div>
         </div>
 
-        <!-- Totaling Section -->
-        <div class="mt-12 pt-8 border-t-4 border-black/20 flex flex-col items-center text-white text-center">
-            <div class="flex flex-col md:flex-row gap-6 items-center bg-white/10 p-6 rounded-3xl backdrop-blur-sm">
-                <div class="px-6">
-                    <p class="text-xs uppercase font-black tracking-widest mb-1 opacity-90">Total Votes Counted</p>
-                    <p id="grand-total" class="text-6xl font-black text-black">0</p>
+        <!-- Totaling Summary Section -->
+        <div class="mt-20 pt-10 border-t-4 border-black/10 flex flex-col items-center">
+            <div class="bg-white/20 p-8 rounded-[40px] backdrop-blur-md border border-white/30 flex flex-col md:flex-row items-center gap-10 shadow-xl">
+                <div class="text-center md:text-left">
+                    <p class="text-xs uppercase font-black tracking-[0.2em] text-white/90 mb-2">Total Ballots Processed</p>
+                    <p id="grand-total" class="text-7xl font-black text-black leading-none">0</p>
                 </div>
-                <div class="flex flex-col gap-2">
-                    <button onclick="resetVotes()" class="bg-red-500 hover:bg-red-600 text-white px-8 py-2 rounded-xl font-bold transition-all shadow-lg active:translate-y-1">
-                        Reset All Counts
+                <div class="h-px w-full md:w-px md:h-16 bg-white/30"></div>
+                <div class="flex flex-col gap-3">
+                    <button onclick="resetVotes()" class="bg-red-600 hover:bg-red-700 text-white px-10 py-3 rounded-2xl font-black text-lg transition-all shadow-[0_5px_0_rgb(153,27,27)] active:shadow-none active:translate-y-[5px]">
+                        RESET ALL COUNTS
                     </button>
-                    <p class="text-[10px] opacity-70 italic">Click covers to add • Click minus to subtract</p>
+                    <p class="text-[11px] text-white/80 font-bold uppercase tracking-wider text-center">Click a cover to count • Use <span class="bg-red-500 px-1 rounded">−</span> to correct</p>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // Updated mapping based exactly on your GitHub filenames screenshot
+        // Filenames matched exactly to your GitHub screenshot
         const books = [
             { id: 1, title: "Bannock in a Hammock", side: 'left', filename: "Bannock in a Hammock.png" },
             { id: 2, title: "The Most Magnificent Team", side: 'right', filename: "The Most Magnificent Team.png" },
@@ -130,7 +145,8 @@
             { id: 10, title: "The Weedflower", side: 'right', filename: "The Weedflower.png" }
         ];
 
-        const repoBaseUrl = "https://raw.githubusercontent.com/adamryan3976-glitch/BlueSpruceVoting/main/";
+        // Updated Base URL pointing to the GitHub blob URL
+        const repoBaseUrl = "https://github.com/adamryan3976-glitch/BlueSpruceVoting/blob/main/";
 
         let votes = {};
         books.forEach(book => votes[book.id] = 0);
@@ -141,6 +157,13 @@
                 const countEl = document.getElementById(`count-${book.id}`);
                 if (countEl) countEl.innerText = votes[book.id];
                 total += votes[book.id];
+                
+                // Visual feedback: bounce the bubble when it changes
+                const bubble = document.getElementById(`bubble-${book.id}`);
+                if (bubble) {
+                    bubble.style.transform = 'scale(1.1)';
+                    setTimeout(() => bubble.style.transform = 'scale(1)', 100);
+                }
             });
             document.getElementById('grand-total').innerText = total;
         }
@@ -159,7 +182,7 @@
         }
 
         function resetVotes() {
-            if(confirm("Clear all tallies? This cannot be undone.")) {
+            if(confirm("This will clear all counts to zero. Are you sure?")) {
                 Object.keys(votes).forEach(key => votes[key] = 0);
                 updateDisplay();
             }
@@ -171,19 +194,22 @@
 
             books.forEach(book => {
                 const container = document.createElement('div');
-                // Alternating bubble positions to match the visual ballot layout
                 const isLeft = book.side === 'left';
-                container.className = `flex items-center gap-4 ${isLeft ? 'flex-row' : 'flex-row-reverse'}`;
+                container.className = `flex items-center gap-6 ${isLeft ? 'flex-row' : 'flex-row-reverse'}`;
                 
-                const imageUrl = repoBaseUrl + encodeURIComponent(book.filename);
+                // Using the ?raw=true parameter to fetch the direct image file
+                const imageUrl = repoBaseUrl + encodeURIComponent(book.filename) + "?raw=true";
                 
                 container.innerHTML = `
-                    <div class="flex flex-col items-center gap-1">
-                        <div class="vote-bubble" id="count-${book.id}">0</div>
-                        <button class="minus-btn" onclick="removeVote(event, ${book.id})" title="Remove Vote">−</button>
+                    <div class="flex flex-col items-center z-10">
+                        <div class="vote-bubble" id="bubble-${book.id}"><span id="count-${book.id}">0</span></div>
+                        <button class="minus-btn" onclick="removeVote(event, ${book.id})" title="Subtract one vote">−</button>
                     </div>
                     <div class="book-image-container flex-1" onclick="addVote(${book.id})">
-                        <img src="${imageUrl}" alt="${book.title}" class="w-full h-auto block rounded" onerror="this.src='https://via.placeholder.com/200x260?text=Cover+Missing'">
+                        <img src="${imageUrl}" 
+                             alt="${book.title}" 
+                             class="book-img" 
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/300x400?text=${encodeURIComponent(book.title)}'">
                     </div>
                 `;
                 
